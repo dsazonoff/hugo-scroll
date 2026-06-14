@@ -4,7 +4,6 @@
   {{ $headless := .Site.GetPage "/homepage" }}
 {{ end }}
 {{ $sections := $headless.Resources.ByType "page" }}
-{{ $sections := cond .Site.BuildDrafts $sections (where $sections "Draft" "==" false) }}
 {{ $content := where (where $sections "Params.external" "==" nil) "Params.detailed_page_homepage_content" "ne" false }}
 {{ $langs := .Page.AllTranslations }}
 {{ if hugo.IsMultihost }}
@@ -71,12 +70,12 @@
 	<div id="site-languages" class="inner">
     {{ range $langs }}
       {{ $condition := eq .Lang $.Lang }}
-      {{ $lang_func := .Language.LanguageName }}
+      {{ $lang_func := .Language.Label }}
       {{ $href := .RelPermalink }}
       {{ if hugo.IsMultihost }}
         {{ $langs = site.Sites }}
         {{ $condition = eq . $.Site }}
-        {{ $lang_func = .LanguageName }}
+        {{ $lang_func = .Language.Label }}
         {{ $href = .Home.Permalink }}
       {{ end }}
       {{ $lang_title := or $lang_func (.Lang | strings.ToUpper) }}
